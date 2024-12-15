@@ -4,12 +4,13 @@ import openai
 from pymongo import MongoClient
 import config
 
+
 app = Flask(__name__)
 CORS(app)
 
 openai.api_key = config.OPENAI_API_KEY
 
-client = MongoClient('mongodb://localhost:27017/')
+client = MongoClient('mongodb://127.0.0.1:27017/')
 db = client['KeywordDB']
 primary_keywords_collection = db['Primary']
 secondary_keywords_collection = db['Secondary']
