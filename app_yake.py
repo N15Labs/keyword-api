@@ -13,8 +13,10 @@ CORS(app, resources={r"/*": {"origins": "*"}})
 openai.api_key = config.OPENAI_API_KEY
 openai.temperature = 0.4
 
-mongo_client = MongoClient(os.getenv('MONGODB_URI'))
-db = mongo_client['KeywordDB']
+MONGODB_URI = os.environ.get("MONGODB_URI", "mongodb://localhost:27017/KeywordDB")
+
+client = MongoClient(MONGODB_URI)
+db = client['KeywordDB']
 primary_keywords_collection = db['Primary']
 secondary_keywords_collection = db['Secondary']
 long_tail_keywords_collection = db['Long-Tail']
