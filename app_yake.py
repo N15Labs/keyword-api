@@ -32,6 +32,10 @@ optimization_log_collection = db['OptimizationLogs']
 
 # Test query
 print(db.list_collection_names()) 
+print(f"Connected to MongoDB: {db.name}")
+print(f"OpenAI API Key: {openai.api_key}")
+
+
 
 def fetch_keywords_from_db():
     try:
