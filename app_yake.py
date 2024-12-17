@@ -13,7 +13,7 @@ CORS(app, resources={r"/*": {"origins": "*"}})
 openai.api_key = config.OPENAI_API_KEY
 openai.temperature = 0.4
 
-MONGODB_URI = os.environ.get("MONGODB_URI", "mongodb://localhost:27017/KeywordDB")
+MONGODB_URI = os.getenv("MONGODB_URI")
 
 client = MongoClient(MONGODB_URI)
 db = client['KeywordDB']
