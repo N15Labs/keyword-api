@@ -30,12 +30,9 @@ secondary_keywords_collection = db['Secondary']
 long_tail_keywords_collection = db['Long-Tail']
 optimization_log_collection = db['OptimizationLogs']
 
-# Test query
-print(db.list_collection_names()) 
+# Test MongoDB connection and OpenAI API key
 print(f"Connected to MongoDB: {db.name}")
 print(f"OpenAI API Key: {openai.api_key}")
-
-
 
 def fetch_keywords_from_db():
     try:
