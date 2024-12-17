@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useCallback } from 'react';
 
-const API_BASE_URL = 'https://afternoon-thicket-53273-c58812e2a86f.herokuapp.com';
+const API_BASE_URL = 'http://localhost:5000';
 
 const KeywordSuggestion = () => {
   const [content, setContent] = useState('');

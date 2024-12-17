@@ -3,20 +3,28 @@ from flask_cors import CORS
 import openai
 from pymongo import MongoClient
 import os
-import config
 import re
 from datetime import datetime
+from dotenv import load_dotenv
+
+# Load environment variables from .env file (if you are using it)
+load_dotenv()
 
 app = Flask(__name__, static_folder='build', static_url_path='')
 CORS(app, resources={r"/*": {"origins": "*"}})
 
-openai.api_key = config.OPENAI_API_KEY
+# Retrieve OpenAI API key from environment variable
+openai.api_key = os.getenv('OPENAI_API_KEY')
+
+# Check if OpenAI API key is loaded
+if not openai.api_key:
+    raise ValueError("OpenAI API key is missing! Please set it in the environment variables or .env file.")
+
 openai.temperature = 0.4
 
-MONGODB_URI = os.getenv("MONGODB_URI")
-
-client = MongoClient(MONGODB_URI)
-db = client['KeywordDB']
+# MongoDB connection setup
+mongo_client = MongoClient(os.getenv('MONGODB_URI'))
+db = mongo_client['KeywordDB']
 primary_keywords_collection = db['Primary']
 secondary_keywords_collection = db['Secondary']
 long_tail_keywords_collection = db['Long-Tail']
@@ -62,10 +70,13 @@ def insert_keywords_with_gpt(text, keywords):
 
         response = openai.ChatCompletion.create(
             model="gpt-3.5-turbo",
-            messages=[
-                {"role": "system", "content": "You are an SEO expert optimizing text by integrating keywords naturally and contextually."},
-                {"role": "user", "content": prompt}
-            ],
+            messages=[{
+                "role": "system", 
+                "content": "You are an SEO expert optimizing text by integrating keywords naturally and contextually."
+            },{
+                "role": "user", 
+                "content": prompt
+            }],
             max_tokens=1000
         )
 
