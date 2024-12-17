@@ -4,11 +4,11 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "react-scripts test",
-    "start": "react-scripts start",
+    "start": "node server.js",
+    "test": "echo \"Error: no test specified\" && exit 1",
     "build": "react-scripts build",
     "eject": "react-scripts eject",
-    "heroku-postbuild": "npm run build"
+    "heroku-postbuild": "cd keyword-app && npm install && npm run build"
   },
   "keywords": [],
   "author": "",
