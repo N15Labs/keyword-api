@@ -11,7 +11,7 @@ from dotenv import load_dotenv
 load_dotenv()
 
 app = Flask(__name__, static_folder='build', static_url_path='')
-CORS(app, resources={r"/*": {"origins": "*"}})
+CORS(app, resources={r"/*": {"origins": "https://keyword-api-app-e641211ba06f.herokuapp.com"}})
 
 # Retrieve OpenAI API key from environment variable
 openai.api_key = os.getenv('OPENAI_API_KEY')
