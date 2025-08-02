@@ -7,22 +7,24 @@ import re
 from datetime import datetime
 from dotenv import load_dotenv
 
-# Load environment variables from .env file (if you are using it)
 load_dotenv()
 
 app = Flask(__name__, static_folder='build', static_url_path='')
-CORS(app, resources={r"/*": {"origins": "https://keyword-api-app-e641211ba06f.herokuapp.com"}})
+CORS(app, resources={r"/*": {
+  "origins": [
+    "http://localhost:3000",
+    "http://localhost:3001",
+    "https://keyword-api-app-e641211ba06f.herokuapp.com"
+  ]
+}})
 
-# Retrieve OpenAI API key from environment variable
 openai.api_key = os.getenv('OPENAI_API_KEY')
 
-# Check if OpenAI API key is loaded
 if not openai.api_key:
     raise ValueError("OpenAI API key is missing! Please set it in the environment variables or .env file.")
 
 openai.temperature = 0.4
 
-# MongoDB connection setup
 mongo_client = MongoClient(os.getenv('MONGODB_URI'))
 db = mongo_client['KeywordDB']
 primary_keywords_collection = db['Primary']
@@ -30,7 +32,6 @@ secondary_keywords_collection = db['Secondary']
 long_tail_keywords_collection = db['Long-Tail']
 optimization_log_collection = db['OptimizationLogs']
 
-# Test MongoDB connection and OpenAI API key
 print(f"Connected to MongoDB: {db.name}")
 print(f"OpenAI API Key: {openai.api_key}")
 

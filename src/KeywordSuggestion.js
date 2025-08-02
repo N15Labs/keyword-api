@@ -1,7 +1,6 @@
 import React, { useState, useEffect, useCallback } from 'react';
 
-// Set the API URL to Heroku's live URL
-const API_BASE_URL = 'https://keyword-api-app-e641211ba06f.herokuapp.com';
+const API_BASE_URL = 'http://localhost:5000';
 
 const KeywordSuggestion = () => {
   const [content, setContent] = useState('');
